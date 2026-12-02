@@ -8,7 +8,7 @@ import '../../secure_store.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../../api_exception.dart';
+import 'api_exception.dart';
 
 class ApiClient {
   ApiClient(

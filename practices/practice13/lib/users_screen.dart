@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'settings_screen.dart';
 import 'new_user_screen.dart';
 import 'user_detail_screen.dart';
-import 'api_exception.dart';
+import 'core/api/api_exception.dart';
 import 'users_model.dart';
 import 'settings_model.dart';
 
