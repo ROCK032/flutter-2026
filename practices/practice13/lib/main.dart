@@ -10,7 +10,7 @@ import 'core/api/api_client.dart';
 import 'user_repository.dart';
 import 'users_model.dart';
 import 'users_screen.dart';
-import 'login_screen.dart';
+import 'features/auth/login_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
