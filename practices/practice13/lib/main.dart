@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'users_cache.dart';
 import 'core/storage/secure_store.dart';
-import 'auth_model.dart';
+import 'features/auth/auth_model.dart';
 import 'core/api/api_client.dart';
 import 'user_repository.dart';
 import 'users_model.dart';
