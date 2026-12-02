@@ -1,6 +1,6 @@
 import 'core/api/api_client.dart';
 import 'core/api/api_exception.dart';
-import 'user.dart';
+import 'features/users/user.dart';
 
 import 'dart:io' show FileSystemException;
 
