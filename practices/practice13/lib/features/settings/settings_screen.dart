@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../auth/auth_model.dart';
-import '../../users_model.dart';
+import '../users/users_model.dart';
 import 'settings_model.dart';
 import '../profile/profile_screen.dart';
 
