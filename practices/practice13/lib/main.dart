@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'users_cache.dart';
-import 'secure_store.dart';
+import 'core/storage/secure_store.dart';
 import 'auth_model.dart';
 import 'core/api/api_client.dart';
 import 'user_repository.dart';
