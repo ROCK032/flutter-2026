@@ -1,10 +1,10 @@
-import 'core/api/api_client.dart';
-import 'core/api/api_exception.dart';
-import 'features/users/user.dart';
+import '../../core/api/api_client.dart';
+import '../../core/api/api_exception.dart';
+import 'user.dart';
 
 import 'dart:io' show FileSystemException;
 
-import 'users_cache.dart';
+import '../../users_cache.dart';
 
 class UserRepository {
   UserRepository(this._api, this._cache);

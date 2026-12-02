@@ -7,7 +7,7 @@ import 'users_cache.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'core/api/api_client.dart';
-import 'user_repository.dart';
+import 'features/users/user_repository.dart';
 import 'users_model.dart';
 import 'users_screen.dart';
 import 'features/auth/login_screen.dart';
