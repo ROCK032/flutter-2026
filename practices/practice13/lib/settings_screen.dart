@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'features/auth/auth_model.dart';
 import 'users_model.dart';
-import 'settings_model.dart';
+import 'features/settings/settings_model.dart';
 import 'features/profile/profile_screen.dart';
 
 class SettingsScreen extends StatefulWidget {

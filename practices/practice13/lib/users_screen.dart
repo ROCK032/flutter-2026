@@ -6,7 +6,7 @@ import 'new_user_screen.dart';
 import 'user_detail_screen.dart';
 import 'core/api/api_exception.dart';
 import 'users_model.dart';
-import 'settings_model.dart';
+import 'features/settings/settings_model.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});

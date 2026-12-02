@@ -14,7 +14,7 @@ import 'features/auth/login_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'settings_model.dart';
+import 'features/settings/settings_model.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
