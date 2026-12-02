@@ -1,5 +1,5 @@
 import 'dart:async';
-
+// import 'features/users/fake_user_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -38,7 +38,11 @@ Future<void> main() async {
         ChangeNotifierProvider<UsersModel>(
           create: (_) {
             final api = ApiClient.live(store);
-            final repository = UserRepository(api, UsersCache());
+            final UserRepository repository = HttpUserRepository(
+              api,
+              UsersCache(),
+            );
+            // final UserRepository repository = FakeUserRepository();
             final model = UsersModel(repository);
             unawaited(model.load());
             return model;

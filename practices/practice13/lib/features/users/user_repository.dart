@@ -6,13 +6,22 @@ import 'dart:io' show FileSystemException;
 
 import 'users_cache.dart';
 
-class UserRepository {
-  UserRepository(this._api, this._cache);
+typedef UsersResult = ({List<User> items, bool fromCache});
+
+abstract interface class UserRepository {
+  Future<UsersResult> getAll();
+  Future<User> getById(int id);
+  Future<User> create(User draft);
+}
+
+class HttpUserRepository implements UserRepository {
+  new(this._api, this._cache);
 
   final ApiClient _api;
   final UsersCache _cache;
 
-  Future<({List<User> items, bool fromCache})> getAll() async {
+  @override
+  Future<UsersResult> getAll() async {
     final List<User> fresh;
     try {
       fresh = await _fetchUsers();
@@ -45,12 +54,14 @@ class UserRepository {
     ];
   }
 
+  @override
   Future<User> getById(int id) async {
     final path = '/users/$id';
     final data = await _api.get(path);
     return _parseUser(data, path);
   }
 
+  @override
   Future<User> create(User draft) async {
     final body = draft.toJson();
     // Удаляем временный ID из запроса. Новый ID берём из ответа сервера.
