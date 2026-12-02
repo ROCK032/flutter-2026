@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'features/users/users_cache.dart';
-import 'core/storage/secure_store.dart';
-import 'features/auth/auth_model.dart';
-import 'core/api/api_client.dart';
-import 'features/users/user_repository.dart';
-import 'features/users/users_model.dart';
-import 'features/users/users_screen.dart';
-import 'features/auth/login_screen.dart';
+import 'users_cache.dart';
+import 'secure_store.dart';
+import 'auth_model.dart';
+import 'api_client.dart';
+import 'user_repository.dart';
+import 'users_model.dart';
+import 'users_screen.dart';
+import 'login_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'features/settings/settings_model.dart';
+import 'settings_model.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -3,7 +3,7 @@ import 'dart:convert'; // jsonDecode().
 import 'dart:developer' as developer; // developer.log().
 import 'dart:io' show SocketException;
 
-import '../storage/secure_store.dart';
+import 'secure_store.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
