@@ -29,6 +29,7 @@ class ApiClient {
       if (token != null) 'Authorization': 'Bearer $token',
     };
   }
+
   ApiClient.live(SecureStore store) : this(http.Client(), store);
 
   Future<Object?> get(String path) async {

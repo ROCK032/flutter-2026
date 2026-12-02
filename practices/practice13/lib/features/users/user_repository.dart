@@ -78,6 +78,10 @@ class HttpUserRepository implements UserRepository {
     try {
       return User.fromJson(data);
     } on TypeError catch (error) {
+      if (data case {'address': {'geo': final Map<String, dynamic> geo}}
+          when geo['lat'] is! String) {
+        throw const BadResponseException('users: lat is not a String');
+      }
       throw BadResponseException('$source: $error');
     } on FormatException catch (error) {
       throw BadResponseException('$source: ${error.message}');

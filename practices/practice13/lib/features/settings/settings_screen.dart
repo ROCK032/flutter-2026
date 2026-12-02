@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
+import '../users/widgets/user_city_filter.dart';
 import 'settings_model.dart';
 import 'profile_screen.dart';
 
@@ -71,17 +72,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await settings.setDark(value);
             },
           ),
-          DropdownButtonFormField<String>(
-            initialValue: selectedCity ?? '',
-            decoration: const InputDecoration(labelText: 'City filter'),
-            items: [
-              const DropdownMenuItem(value: '', child: Text('All cities')),
-              for (final city in cities)
-                DropdownMenuItem(value: city, child: Text(city)),
-            ],
-            onChanged: (value) async {
-              await settings.setCity(value == '' ? null : value);
-            },
+          UserCityFilter(
+            cities: cities,
+            selectedCity: selectedCity,
+            onChanged: settings.setCity,
           ),
           ListTile(
             leading: const Icon(Icons.logout),

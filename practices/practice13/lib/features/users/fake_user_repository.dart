@@ -6,7 +6,8 @@ class FakeUserRepository implements UserRepository {
   FakeUserRepository({this.fail = false, this.delay = Duration.zero});
 
   final bool fail; // позволит имитировать ошибку соединения
-  final Duration delay; // позволит имитировать ожидание ответа. По умолчанию задержка нулевая
+  final Duration
+  delay; // позволит имитировать ожидание ответа. По умолчанию задержка нулевая
 
   final List<User> _users = [
     _demoUser(1, 'Ava Stone', 'Springfield'),
@@ -35,11 +36,12 @@ class FakeUserRepository implements UserRepository {
     await _respond();
     return (items: List<User>.unmodifiable(_users), fromCache: false);
   }
+
   @override
   Future<User> getById(int id) async {
     await _respond();
     return _users.firstWhere(
-          (user) => user.id == id,
+      (user) => user.id == id,
       orElse: () => throw const NotFoundException(),
     );
   }

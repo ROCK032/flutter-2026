@@ -1,49 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/storage/secure_store.dart';
 import 'user.dart';
+import 'widgets/user_contact_details.dart';
 
 class UserDetailScreen extends StatelessWidget {
   const UserDetailScreen({super.key, required this.user});
 
   // Список передаёт выбранный объект User целиком, и карточка читает его поля.
   final User user;
-  Future<void> _openLink(BuildContext context, Uri uri) async {
-    var opened = false;
-    try {
-      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } on PlatformException {
-      // The platform can report a failed launch as an exception.
-    }
-
-    if (opened || !context.mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('No app can open this')));
-  }
-
-  Uri? get _websiteUri {
-    final website = user.website?.trim() ?? '';
-    if (website.isEmpty) return null;
-
-    final uri = Uri.tryParse(
-      website.contains('://') ? website : 'https://$website',
-    );
-    if (uri == null ||
-        uri.host.isEmpty ||
-        (!uri.isScheme('https') && !uri.isScheme('http'))) {
-      return null;
-    }
-
-    return uri.replace(scheme: 'https');
-  }
 
   @override
   Widget build(BuildContext context) {
     final address = user.address;
-    final websiteUri = _websiteUri;
     return Scaffold(
       appBar: AppBar(title: Text(user.name)),
       body: ListView(
@@ -53,32 +24,7 @@ class UserDetailScreen extends StatelessWidget {
             title: const Text('Username'),
             subtitle: Text(user.username),
           ),
-          ListTile(
-            title: const Text('Email'),
-            subtitle: Text(user.email),
-            onTap: () async {
-              await _openLink(context, Uri(scheme: 'mailto', path: user.email));
-            },
-          ),
-          ListTile(
-            title: const Text('Phone'),
-            subtitle: Text(user.phone),
-            onTap: () async {
-              await _openLink(
-                context,
-                Uri(scheme: 'tel', path: user.phoneDigits),
-              );
-            },
-          ),
-          ListTile(
-            title: const Text('Website'),
-            subtitle: Text(user.website ?? 'No website'),
-            onTap: websiteUri == null
-                ? null
-                : () async {
-                    await _openLink(context, websiteUri);
-                  },
-          ),
+          UserContactDetails(user: user),
           ListTile(
             title: const Text('Address'),
             subtitle: Text(
