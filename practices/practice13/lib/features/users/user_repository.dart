@@ -4,7 +4,7 @@ import 'user.dart';
 
 import 'dart:io' show FileSystemException;
 
-import '../../users_cache.dart';
+import 'users_cache.dart';
 
 class UserRepository {
   UserRepository(this._api, this._cache);
