@@ -5,7 +5,7 @@ import '../auth/auth_model.dart';
 import '../users/users_model.dart';
 import '../users/widgets/user_city_filter.dart';
 import 'settings_model.dart';
-import 'profile_screen.dart';
+import '../profile/profile_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
