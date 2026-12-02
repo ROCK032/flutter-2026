@@ -9,7 +9,7 @@ import 'features/auth/auth_model.dart';
 import 'core/api/api_client.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_model.dart';
-import 'users_screen.dart';
+import 'features/users/users_screen.dart';
 import 'features/auth/login_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
