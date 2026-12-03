@@ -65,6 +65,12 @@ bash tool/check_layers.sh
 git grep -n fromEnvironment -- lib
 ```
 
+Static analysis reported no issues in the offline verification copy, and
+the Dart formatter reported no changes. The layer rules and the compile-time
+values for local, fakes, staging and production were also checked. The full
+Flutter test runner could not connect over localhost in the verification
+environment.
+
 ## Release
 
 ```sh

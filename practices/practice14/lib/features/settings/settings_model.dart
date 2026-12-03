@@ -8,8 +8,8 @@ class SettingsModel extends ChangeNotifier {
     this._prefs, {
     required this._dark,
     required this._city,
-    String? hostOverride,
-  }) : _hostOverride = hostOverride;
+    this._hostOverride,
+  });
 
   static const apiHostPreference = 'developerApiHost';
 

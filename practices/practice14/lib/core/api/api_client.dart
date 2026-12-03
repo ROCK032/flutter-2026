@@ -15,10 +15,9 @@ class ApiClient {
   ApiClient(
     this._client,
     this._store, {
-    String host = Env.defaultHost,
-    String? Function()? hostOverride,
-  }) : _host = host,
-       _hostOverride = hostOverride;
+    this._host = Env.defaultHost,
+    this._hostOverride,
+  });
 
   final http.Client _client;
   final SecureStore _store;
