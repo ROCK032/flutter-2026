@@ -32,6 +32,6 @@ Reference code and speaking drafts do not establish completion of timed, spoken,
 - Topics: `flutter`, `dart`, `provider`.
 - Pin the project and one cleaned practice repository.
 - Keep the coursework name `flutter-2026` unless deliberately migrating its other practices.
-- Users is on [branch practice14](https://github.com/ROCK032/flutter-2026/tree/practice14), while the default branch is coursework; add a prominent Users link to the default README when publishing.
+- [Practice 15 is published here](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15). The default README now links directly to Users, the CV and the signed release.
 
-Profile changes and publication of these local materials have not been performed.
+The source, CV, screenshots, interview materials and warm-ups are published. Profile bio and pinned repositories still need to be checked. The local working folder remains `practice14` because these materials extend the Users app; the GitHub copy is under `practices/practice15`.

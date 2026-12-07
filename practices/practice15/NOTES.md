@@ -80,9 +80,9 @@ Status: not performed in a private browser window with a timer.
 - Reviewer's likely first question based on that review: pending.
 - Last two months' contribution graph and what its pattern suggests: pending.
 
-Preparation finding: Users is on [branch practice14](https://github.com/ROCK032/flutter-2026/tree/practice14) of the public coursework repository `flutter-2026`, while the default branch is coursework. A reviewer may miss Users on the landing page; add a prominent default-README link or consider a standalone repository.
+Preparation finding: Users was hard to discover from the coursework landing page. This was corrected by featuring [Practice 15](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15), its CV, screenshots and APK link in the default README.
 
-Suggested bio, description and topics are in [PRACTICE15](PRACTICE15.md#github-presentation-to-apply). Editing the profile, pinning repositories and publishing these materials are not recorded as done.
+Suggested bio, description and topics are in [PRACTICE15](PRACTICE15.md#github-presentation-to-apply). Publication is complete; profile editing and pinning are not yet recorded as done.
 
 ### A classmate's public profile
 
@@ -148,13 +148,15 @@ Local preparation verification:
 - CV: one page, contact and graduation data checked, clickable project and release links verified, rendered page visually inspected.
 - README images: actual UsersScreen widgets rendered in the Flutter test engine, with fake data and a controlled connection failure; both screenshots visually inspected.
 - Interview structure: 20 numbered answers, three sentence lines per answer, referenced Dart files and local document links checked.
-- No profile edits, messages to reviewers, commit or push performed during this preparation.
+- Published through the GitHub API in [commit 91384ba](https://github.com/ROCK032/flutter-2026/commit/91384ba02c036e8524bba6279b689e959f8c57b1), branch `codex/practice15`, folder `practices/practice15`.
+- Featured the project on the default landing page in [commit f6ac98d](https://github.com/ROCK032/flutter-2026/commit/f6ac98dfaecd4d0efee6f49e73ceb7fdbc89119a).
+- No messages to reviewers or classmates were sent. Local files remain in `practice14`; publication did not require changing the local Git branch.
 
 - [ ] Review CV facts and defend retained skills.
 - [ ] Cross-check the original lecture bank.
 - [ ] Check bio and two pinned repositories.
-- [ ] Publish README, images and practice materials.
-- [ ] Link Users from the default GitHub landing page.
+- [x] Publish README, images and practice materials.
+- [x] Link Users from the default GitHub landing page.
 - [ ] Record both actual 90-second profile reviews.
 - [ ] Record two actual CV-feedback answers.
 - [ ] Complete pair practice and five phone recordings.
