@@ -59,52 +59,51 @@ ARM64 release APK is 17,908,696 bytes (17.08 MiB). The signed AAB is
 
 ## Prepared on 2026-12-07
 
+- The author clarified that this is individual work. Partner exercises and external-review activities are adapted to solo rehearsal and self-review; this is an adaptation of the brief, not a claim that other people supplied feedback.
 - Project: Users from Practice 14.
 - CV facts supplied by the author: Bassarbek Shynggyskhan, Almaty, `s_bassarbek@kbtu.kz`, KBTU, expected graduation 2027; no LinkedIn supplied.
 - Existing public [Release v1.0.1](https://github.com/ROCK032/flutter-2026/releases/tag/v1.0.1): `Users 1.0.1 (2)`, ARM64 APK and AAB confirmed through GitHub.
 - Local all-refs added-file audit returned no `.jks`, `.keystore` or `key.properties` paths; `git ls-files build` returned no tracked build files.
 - That audit covers refs present in this clone; it does not prove anything about deleted remote refs.
 - The original lecture question bank is unavailable; INTERVIEW is provisional, with numbers 10 and 14 confirmed by the brief.
-- The email validator suspicion raised during preparation did not reproduce: a normal email passed and an address with a space failed; no app-code fix was needed.
 - Warm-ups are Codex-assisted reference implementations, not independent timed attempts.
 
 ## Level 1: ninety-second reviews
 
 ### My public profile
 
-Status: not performed in a private browser window with a timer.
+Assisted review of [the profile](https://github.com/ROCK032) on 2026-12-07; no student stopwatch measurement or private-window session is claimed.
 
-- Exact URL and date: pending.
-- What was visible within 90 seconds: pending.
-- What I could not find: pending.
-- Reviewer's likely first question based on that review: pending.
-- Last two months' contribution graph and what its pattern suggests: pending.
+- Visible: real account name; bio `Flutter developer · KBTU · Class of 2027`; Almaty; a direct Users project link; two pinned repositories.
+- Pinned repositories: `flutter-2026` first and `SmartCampus-Practice14` second; the saved UI confirmed both.
+- Repository presentation: description, direct Practice 15 website link and the three topics `flutter`, `dart`, `provider` are saved.
+- Missing: a personal photo; the current avatar is a default identicon. No LinkedIn was supplied.
+- A useful first interview question: “How does your offline cache differ from fake mode, and what happens if the cached file is malformed?”
+- The initial contribution view showed 114 contributions in the year, including 31 on December 1 and 21 on December 3, plus activity on several November dates. The visible work is clustered, rather than one final green square; the graph alone does not prove steady implementation work, and its counts cover the account rather than only Flutter.
 
 Preparation finding: Users was hard to discover from the coursework landing page. This was corrected by featuring [Practice 15](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15), its CV, screenshots and APK link in the default README.
 
-Suggested bio, description and topics are in [PRACTICE15](PRACTICE15.md#github-presentation-to-apply). Publication is complete; profile editing and pinning are not yet recorded as done.
+The saved presentation is listed in [PRACTICE15](PRACTICE15.md#github-presentation-completed). Publication, bio, location, direct project link, two pins, repository description and topics are complete.
 
-### A classmate's public profile
+### Individual review conclusion
 
-Status: not performed.
+The profile now identifies the author and leads directly to the Users project instead of leaving a reviewer to search course branches. The README exposes the app, screenshots, offline run command, architecture, test count and signed APK link. The next improvement is a personal profile photo and confident explanations of the cache and simulated sign-in.
 
-- Profile, classmate and date: pending.
-- Visible / missing in 90 seconds: pending.
-- Three sentences of feedback, including what I would ask first: pending.
+## Level 2: individual CV review
 
-## Level 2: CV feedback
+Reviewed artifact: `docs/cv.pdf`. The supplied name, city, university email and expected graduation match the author's answers; the PDF is one page with working project and release links.
 
-Draft: `docs/cv.pdf`. Open a corresponding file and defend each retained skill before submission.
-
-| Reviewer | Actual answer to “What would you ask me first?” | Date |
+| Self-review perspective | Finding | First question to rehearse |
 | --- | --- | --- |
-| A person who hires developers | Pending; no message sent | Pending |
-| A person who does not hire developers | Pending; no message sent | Pending |
+| Technical | Skills map to source files; 13 tests pass; simulated sign-in is disclosed; the existing release predates the new lifetime fix | How did you reproduce and prevent notifications after model disposal? |
+| General reader | Name, city, graduation year, the app's purpose and a clickable Android release are easy to find | What can a person do in the app when the Internet is unavailable? |
+
+These are documented self-review perspectives prepared with assistance, not quotations from two outside reviewers. Before presenting the CV, explain each retained skill with its corresponding file open.
 
 ## Level 3: answers and recording
 
 - Original lecture cross-check: pending.
-- Ten timed pair-practice rounds per person: pending.
+- Ten timed solo answers with randomly selected question numbers: pending.
 - Starred question numbers and actual durations: none recorded.
 - Five question numbers recorded on a phone: pending.
 - First change noticed after listening: pending.
@@ -136,8 +135,8 @@ These are prompts, not a report of a timed attempt.
 - The error-path hypothesis was ruled out by the successful-load case; all three new regression cases failed before the guard and passed after it.
 - Evidence and a speaking version: [bug investigation](docs/bug-investigation.md). This is a current collaborative debugging exercise, not a remembered unaided discovery.
 - Review and personalize the two other speaking drafts: pending.
-- Story told to the group, date and actual duration: pending.
-- Listener could name the habit without prompting: pending.
+- Story recorded individually, date and actual duration: pending.
+- On listening back, can the author identify the habit clearly without adding an explanation: pending.
 
 ## Final submission checklist
 
@@ -152,15 +151,18 @@ Local preparation verification:
 - Featured the project on the default landing page in [commit f6ac98d](https://github.com/ROCK032/flutter-2026/commit/f6ac98dfaecd4d0efee6f49e73ceb7fdbc89119a).
 - No messages to reviewers or classmates were sent. Local files remain in `practice14`; publication did not require changing the local Git branch.
 
-- [ ] Review CV facts and defend retained skills.
+- [x] Review CV facts, links, layout and source evidence.
+- [x] Complete technical and general-reader self-review of the CV.
+- [ ] Explain retained skills aloud with the files open.
 - [ ] Cross-check the original lecture bank.
-- [ ] Check bio and two pinned repositories.
+- [x] Save and check bio, location, project link and two pinned repositories.
+- [x] Save repository description and three topics.
+- [ ] Supply a personal profile photo if required.
 - [x] Publish README, images and practice materials.
 - [x] Link Users from the default GitHub landing page.
-- [ ] Record both actual 90-second profile reviews.
-- [ ] Record two actual CV-feedback answers.
-- [ ] Complete pair practice and five phone recordings.
+- [x] Record an assisted review of the author's own profile.
+- [ ] Complete solo timed answers and five phone recordings.
 - [ ] Save three independent attempts at the 20-minute stop.
 - [ ] Repeat exercise 2 after two days and record the time difference.
 - [x] Prepare a real bug investigation with reproduction and a verified fix.
-- [ ] Understand the collaborative bug investigation and tell one story to the group.
+- [ ] Understand the collaborative bug investigation and record one story in under 90 seconds.

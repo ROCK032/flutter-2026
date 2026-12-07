@@ -54,7 +54,7 @@ Current limitations: sign-in is simulated; there is no server-backed account sys
 - [Practice 15 guide and remaining real activities](PRACTICE15.md)
 - [One-page CV](docs/cv.pdf)
 - [Files behind the CV skills](docs/cv-evidence.md)
-- [Twenty provisional answers and three story drafts](INTERVIEW.md)
+- [Twenty provisional answers and three interview stories](INTERVIEW.md)
 - [Real bug investigation and its regression tests](docs/bug-investigation.md)
 - [Notes, reviews and actual-timing worksheets](NOTES.md#practice-15-interview-day)
 - [Three independent warm-up applications](warmups/README.md)
@@ -72,3 +72,5 @@ flutter test tool/capture_screenshots.dart --update-goldens
 [Practice 14 build and device verification](docs/practice14-release.md) preserves the signing, environment, build and phone checks. [GitHub Actions run](https://github.com/ROCK032/flutter-2026/actions/runs/47084180564).
 
 Warm-ups are separate Flutter packages; run their tests and analyzer from their own folders. Reference implementations do not count as the student's independent timed attempts.
+
+Practice 15 is prepared as an individual submission. The guide and notes use solo self-review in place of the brief's peer activities.

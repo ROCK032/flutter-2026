@@ -158,10 +158,10 @@ Code: `lib/features/users/user_repository.dart`, `lib/features/users/fake_user_r
 
 Code: `lib/features/users/users_cache.dart` and `lib/features/users/user_repository.dart`.
 
-## Real rehearsal to record
+## Individual rehearsal to record
 
-- Ten random questions per person in pairs; under 40 seconds each.
+- Draw ten question numbers at random and answer aloud without reading; under 40 seconds each.
 - Ask questions 10 and 14 without reading first.
 - Record five answers, listen, and write two observations in NOTES.
-- Time the stories and tell one to the group in under 90 seconds.
+- Record one story in your own words in under 90 seconds, then listen once and note a correction.
 - Add stars based on actual slow or vague answers.
