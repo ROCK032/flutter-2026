@@ -103,7 +103,7 @@ was denied and after screen rotation. The About screenshot is in the local proje
 - [x] Application ID and SDKs · `build.gradle.kts`
 - [x] App version and build number · `pubspec.yaml`
 - [x] Signing exclusions in Git · `.gitignore`
-- [ ] Upload keystore created and used for signing · certificate in `NOTES.md`; off-device backup pending
+- [x] Upload keystore created and used for signing · certificate in `NOTES.md`. Off-device backup confirmed.
 - [x] Local, staging and production configuration and fake repository · `env.dart`
 - [x] About screen and licenses · `Settings → About` source
 - [x] Display name and adaptive launcher icon · manifest and mipmaps

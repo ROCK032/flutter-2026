@@ -23,7 +23,7 @@ git filter-repo --sensitive-data-removal --invert-paths --path android/key.prope
 git push --force --all origin
 ```
 
-The local upload key uses alias `upload`. The off-device backup is pending.
+The local upload key uses alias `upload`. The off-device backup has been confirmed.
 The release APK and AAB were signed locally with the same certificate.
 
 `keytool -printcert -jarfile app-arm64-v8a-release.apk` reported:
