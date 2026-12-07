@@ -23,8 +23,17 @@ git filter-repo --sensitive-data-removal --invert-paths --path android/key.prope
 git push --force --all origin
 ```
 
-Keystore backup location and certificate output are recorded after the
-owner's signing key has been created and used.
+The local upload key uses alias `upload`. The off-device backup is pending.
+The release APK and AAB were signed locally with the same certificate.
+
+`keytool -printcert -jarfile app-arm64-v8a-release.apk` reported:
+
+```text
+Owner: CN=Bassarbek Shynggyskhan, O=Practice 14, C=KZ
+SHA256: A2:3F:D4:89:2E:A7:BF:40:61:23:B3:A5:70:0F:C4:A3:47:11:78:00:67:84:C1:CA:5D:0A:FE:34:62:53:6A:CC
+```
+
+`apksigner verify` verified the APK. `jarsigner -verify` verified the AAB.
 
 ## Environments
 
@@ -39,7 +48,9 @@ An obfuscated stack trace uses shortened Dart symbol names. Use the file
 from the same build and ABI as the crash:
 
 ```sh
-flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols
+flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/apk/app.android-arm64.symbols
 ```
 
-Record the debug APK and arm64 release APK sizes after building.
+The Android Studio debug APK is 75,774,227 bytes (72.26 MiB). The signed
+ARM64 release APK is 17,908,696 bytes (17.08 MiB). The signed AAB is
+49,166,324 bytes (46.89 MiB). The APK and AAB have separate symbol folders.

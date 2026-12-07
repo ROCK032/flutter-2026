@@ -65,11 +65,11 @@ bash tool/check_layers.sh
 git grep -n fromEnvironment -- lib
 ```
 
-Static analysis reported no issues in the offline verification copy, and
-the Dart formatter reported no changes. The layer rules and the compile-time
-values for local, fakes, staging and production were also checked. The full
-Flutter test runner could not connect over localhost in the verification
-environment.
+Flutter analysis reported no issues. Formatting and the layer check passed,
+and all 10 Flutter tests passed in GitHub Actions. Compile-time values for
+local, fakes, staging and production were also checked.
+
+[Verification and Android build](https://github.com/ROCK032/flutter-2026/actions/runs/47084180564)
 
 ## Release
 
@@ -97,14 +97,14 @@ phone and `screenshot_release_page.png` from the GitHub Release.
 - [x] Application ID and SDKs · `build.gradle.kts`
 - [x] App version and build number · `pubspec.yaml`
 - [x] Signing exclusions in Git · `.gitignore`
-- [ ] Upload keystore created, backed up and used for signing · certificate
+- [ ] Upload keystore created and used for signing · certificate in `NOTES.md`; off-device backup pending
 - [x] Local, staging and production configuration and fake repository · `env.dart`
 - [x] About screen and licenses · `Settings → About` source
 - [x] Display name and adaptive launcher icon · manifest and mipmaps
 - [x] Native splash and Android 12 theme · `values-v31/styles.xml`
 - [x] Release internet permission · main manifest
-- [ ] Static analysis, formatting, tests and layer check · command output
-- [ ] Signed obfuscated APK and matching symbols archived · `releases/1.0.1+2/`
-- [ ] Android App Bundle built · `app-release.aab`
+- [x] Static analysis, formatting, tests and layer check · Actions log
+- [x] Signed obfuscated APK and matching symbols archived · `releases/1.0.1+2/`
+- [x] Android App Bundle built and signature verified · `app-release.aab`
 - [ ] Real-phone installation and smoke tests · `screenshot_about_release.png`
 - [ ] GitHub Release with APK · `screenshot_release_page.png`
