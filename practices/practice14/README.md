@@ -1,4 +1,4 @@
-# Practice 14 � Users
+# Practice 14 · Users
 
 Bassarbek Shynggyskhan
 
@@ -22,7 +22,7 @@ Ava Stone and Leo Park and works in airplane mode.
 flutter run --dart-define=ENV=staging --dart-define=API_HOST=example.invalid
 ```
 
-For staging, Settings  About should show `staging` and `example.invalid`.
+For staging, Settings → About should show `staging` and `example.invalid`.
 The users list should show `No connection`. A debug-only Settings tile allows
 testing another HTTPS host. An empty value restores the build host.
 
@@ -91,22 +91,26 @@ With Wi-Fi disabled, open the app on mobile data and let the list load once.
 Enable airplane mode, force-stop, and reopen the app to check the cached list.
 Deny camera access when selecting Take photo, rotate the phone, and check
 About for `1.0.1 (2)`, `release`, `prod`, and
-`jsonplaceholder.typicode.com`. Add `screenshot_about_release.png` from the
-phone and `screenshot_release_page.png` from the GitHub Release.
+`jsonplaceholder.typicode.com`.
+
+On a physical Android phone, the ARM64 release APK was installed from the
+file. The users list loaded on mobile data and remained available after the
+app restarted in airplane mode. The app continued to work after camera access
+was denied and after screen rotation. The About screenshot is in the local project.
 
 ## Pre-release checklist
 
-- [x] Application ID and SDKs � `build.gradle.kts`
-- [x] App version and build number � `pubspec.yaml`
-- [x] Signing exclusions in Git � `.gitignore`
-- [ ] Upload keystore created and used for signing � certificate in `NOTES.md`; off-device backup pending
-- [x] Local, staging and production configuration and fake repository � `env.dart`
-- [x] About screen and licenses � `Settings  About` source
-- [x] Display name and adaptive launcher icon � manifest and mipmaps
-- [x] Native splash and Android 12 theme � `values-v31/styles.xml`
-- [x] Release internet permission � main manifest
-- [x] Static analysis, formatting, tests and layer check � Actions log
-- [x] Signed obfuscated APK and matching symbols archived � `releases/1.0.1+2/`
-- [x] Android App Bundle built and signature verified � `app-release.aab`
-- [ ] Real-phone installation and smoke tests � `screenshot_about_release.png`
-- [x] GitHub Release with signed APK and AAB � [release screenshot](screenshot_release_page.png)
+- [x] Application ID and SDKs · `build.gradle.kts`
+- [x] App version and build number · `pubspec.yaml`
+- [x] Signing exclusions in Git · `.gitignore`
+- [ ] Upload keystore created and used for signing · certificate in `NOTES.md`; off-device backup pending
+- [x] Local, staging and production configuration and fake repository · `env.dart`
+- [x] About screen and licenses · `Settings → About` source
+- [x] Display name and adaptive launcher icon · manifest and mipmaps
+- [x] Native splash and Android 12 theme · `values-v31/styles.xml`
+- [x] Release internet permission · main manifest
+- [x] Static analysis, formatting, tests and layer check · Actions log
+- [x] Signed obfuscated APK and matching symbols archived · `releases/1.0.1+2/`
+- [x] Android App Bundle built and signature verified · `app-release.aab`
+- [x] Real-phone installation and smoke tests · verified on Android
+- [x] GitHub Release with signed APK and AAB · [release screenshot](screenshot_release_page.png)
