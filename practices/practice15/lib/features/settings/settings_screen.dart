@@ -40,7 +40,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (!mounted) return;
     Navigator.of(context)
-        .popUntil((route) => route.isFirst); // ����뢠�� ��࠭� ������ ��ࢮ��
+        .popUntil((route) => route.isFirst); // закрывает экраны поверх первого
   }
 
   Future<void> _editHost(SettingsModel settings) async {
@@ -170,7 +170,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           ListTile(
             leading: const Icon(Icons.logout),
-            title: Text(_signingOut ? 'Signing out:' : 'Sign out'),
+            title: Text(_signingOut ? 'Signing out…' : 'Sign out'),
             onTap: _signingOut ? null : _signOut,
           ),
         ],
@@ -213,7 +213,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: Text(
                   snapshot.hasError
                       ? 'Version unavailable'
-                      : 'Loading version:',
+                      : 'Loading version…',
                 ),
               );
             },
