@@ -6,10 +6,10 @@ Flutter and Dart coursework, KBTU. Expected graduation: 2027.
 
 A Flutter REST client for browsing users and profiles, with Provider state, typed JSON models, offline file cache, settings and a signed Android ARM64 release. Sign-in is simulated.
 
-- [Open Users and Practice 15](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15) — screenshots, run commands, architecture and 13 unit/widget tests.
-- [One-page CV](https://github.com/ROCK032/flutter-2026/blob/codex/practice15/practices/practice15/docs/cv.pdf) — project and skills backed by source files.
+- [Open Users and Practice 15](https://github.com/ROCK032/flutter-2026/tree/main/practices/practice15) — screenshots, run commands, architecture and 13 unit/widget tests.
+- [One-page CV](https://github.com/ROCK032/flutter-2026/blob/main/practices/practice15/docs/cv.pdf) — project and skills backed by source files.
 - [Try the signed Android APK](https://github.com/ROCK032/flutter-2026/releases/tag/v1.0.1) — Users 1.0.1 (2), the Practice 14 release.
-- [Interview answers and three tested warm-ups](https://github.com/ROCK032/flutter-2026/blob/codex/practice15/practices/practice15/PRACTICE15.md).
+- [Interview answers and three tested warm-ups](https://github.com/ROCK032/flutter-2026/blob/main/practices/practice15/PRACTICE15.md).
 
 The Practice 15 source includes the model-lifetime fix; the existing v1.0.1 APK predates that change.
 
