@@ -1,0 +1,4 @@
+{
+  "ENV": "production",
+  "USE_FAKES": false
+}

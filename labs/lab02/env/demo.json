@@ -1,0 +1,4 @@
+{
+  "ENV": "offline-demo",
+  "USE_FAKES": true
+}

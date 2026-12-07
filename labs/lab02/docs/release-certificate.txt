@@ -1,0 +1,21 @@
+Owner: CN=Bassarbek Shynggyskhan, OU=Mobile Development, C=KZ
+Issuer: CN=Bassarbek Shynggyskhan, OU=Mobile Development, C=KZ
+Serial number: 7b6e7f8406a1285c
+Valid from: Fri Dec 04 14:26:55 GMT+05:00 2026 until: Tue Apr 21 14:26:55 GMT+05:00 2054
+Certificate fingerprints:
+	 SHA1: 35:64:65:9A:33:6F:2B:09:25:F1:B3:41:9E:B0:CE:21:2F:65:CE:2C
+	 SHA256: B4:C7:1B:C2:A7:04:3C:60:B5:97:98:AE:C5:12:DF:3F:81:21:3B:0B:09:CD:9C:43:D5:A4:CB:B3:24:EC:5C:FE
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 2D 9F F5 F6 13 26 23 36   0E 27 65 D9 66 E3 6C 69  -....&#6.'e.f.li
+0010: 8D 52 CE 3F                                        .R.?
+]
+]
+

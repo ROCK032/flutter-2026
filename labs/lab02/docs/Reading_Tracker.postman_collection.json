@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Reading Tracker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "shelfBaseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "entryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Open Library search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://openlibrary.org/search.json?q=the%20hobbit&limit=1&fields=key,title,author_name,first_publish_year,editions"
+      }
+    },
+    {
+      "name": "List shelf",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{shelfBaseUrl}}/shelf"
+      }
+    },
+    {
+      "name": "Create shelf entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{shelfBaseUrl}}/shelf",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"OL27482W\",\n  \"title\": \"The Hobbit\",\n  \"author\": \"J. R. R. Tolkien\",\n  \"pagesRead\": 0,\n  \"pageGoal\": 300,\n  \"status\": \"planned\",\n  \"startedOn\": null,\n  \"review\": \"\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('entryId', pm.response.json().id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read shelf entry",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{shelfBaseUrl}}/shelf/{{entryId}}"
+      }
+    },
+    {
+      "name": "Update progress",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{shelfBaseUrl}}/shelf/{{entryId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"OL27482W\",\n  \"title\": \"The Hobbit\",\n  \"author\": \"J. R. R. Tolkien\",\n  \"pagesRead\": 30,\n  \"pageGoal\": 300,\n  \"status\": \"reading\",\n  \"startedOn\": null,\n  \"review\": \"\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete shelf entry",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{shelfBaseUrl}}/shelf/{{entryId}}"
+      }
+    }
+  ]
+}
