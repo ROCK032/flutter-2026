@@ -1,21 +1,21 @@
-# hello
+# Flutter coursework — Bassarbek Shynggyskhan
 
-A new Flutter project.
+Flutter and Dart coursework, KBTU. Expected graduation: 2027.
 
-## Getting Started
+## Featured project: Users
 
-This project is a starting point for a Flutter application.
+A Flutter REST client for browsing users and profiles, with Provider state, typed JSON models, offline file cache, settings and a signed Android ARM64 release. Sign-in is simulated.
 
-A few resources to get you started if this is your first Flutter project:
+- [Open Users and Practice 15](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15) — screenshots, run commands, architecture and 13 unit/widget tests.
+- [One-page CV](https://github.com/ROCK032/flutter-2026/blob/codex/practice15/practices/practice15/docs/cv.pdf) — project and skills backed by source files.
+- [Try the signed Android APK](https://github.com/ROCK032/flutter-2026/releases/tag/v1.0.1) — Users 1.0.1 (2), the Practice 14 release.
+- [Interview answers and three tested warm-ups](https://github.com/ROCK032/flutter-2026/tree/codex/practice15/practices/practice15/PRACTICE15.md).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The Practice 15 source includes the model-lifetime fix; the existing v1.0.1 APK predates that change.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Practices
 
+[Practice 9](practices/practice09) · [Practice 10](practices/practice10) · [Practice 11](practices/practice11) · [Practice 12](practices/practice12) · [Practice 13](practices/practice13)
 
 ## Lab 1 — Университетские мероприятия
 
