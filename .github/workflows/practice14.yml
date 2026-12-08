@@ -1,0 +1,92 @@
+name: Practice 14 Android verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [practice14]
+    paths:
+      - 'practices/practice14/**'
+      - '.github/workflows/practice14.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: practices/practice14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Flutter 3.47.4
+        run: |
+          git clone --branch 3.47.4 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 9584c6713b324636289d067944a46fd6b49df14b
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Resolve and check dependencies
+        run: |
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          dart format --output=none --set-exit-if-changed lib test
+          bash tool/check_layers.sh
+          flutter test --no-pub --reporter expanded
+      - name: Prepare Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;28.2.13676358'
+      - name: Configure Maven Central mirror for the runner
+        run: |
+          export GRADLE_USER_HOME="$RUNNER_TEMP/practice14-gradle"
+          echo "GRADLE_USER_HOME=$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          mkdir -p "$GRADLE_USER_HOME/init.d"
+          cat > "$GRADLE_USER_HOME/init.d/maven-central.gradle" <<'GRADLE'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          gradle.beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = uri(mirror) }
+                  google()
+                  gradlePluginPortal()
+              }
+              settings.dependencyResolutionManagement.repositories {
+                  maven { url = uri(mirror) }
+              }
+          }
+          gradle.beforeProject { project ->
+              [project.repositories, project.buildscript.repositories].each { repositories ->
+                  repositories.whenObjectAdded { repository ->
+                      if (repository.name == 'MavenRepo') {
+                          repository.url = project.uri(mirror)
+                      }
+                  }
+              }
+          }
+          GRADLE
+      - name: Build obfuscated APKs and app bundle
+        run: |
+          # This checkout builds unsigned artifacts for signing with the local key.
+          sed -i '/^[[:space:]]*signingConfig = signingConfigs.getByName("release")$/d' android/app/build.gradle.kts
+          flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/apk --dart-define-from-file=env/prod.json
+          flutter build appbundle --release --obfuscate --split-debug-info=build/symbols/bundle --dart-define-from-file=env/prod.json
+          output="$RUNNER_TEMP/practice14-android"
+          mkdir -p "$output/symbols"
+          arm64="$(find build/app/outputs/flutter-apk -maxdepth 1 -type f -name '*arm64-v8a*.apk' -print -quit)"
+          bundle="$(find build/app/outputs/bundle/release -maxdepth 1 -type f -name '*.aab' -print -quit)"
+          cp "$arm64" "$output/app-arm64-v8a-unsigned.apk"
+          cp "$bundle" "$output/app-unsigned.aab"
+          cp -R build/symbols/apk "$output/symbols/apk"
+          cp -R build/symbols/bundle "$output/symbols/bundle"
+      - name: Upload unsigned Android builds and Dart symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: practice14-android-unsigned
+          path: ${{ runner.temp }}/practice14-android/
+          if-no-files-found: error
